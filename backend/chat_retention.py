@@ -4,11 +4,11 @@ import asyncio
 from datetime import datetime, timezone
 from uuid import UUID
 
-from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from sqlalchemy import and_, delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from .db import AuditEvent, ChatConversation
+from .chat_checkpoints import ChatCheckpointer
 from .logging_config import logger
 
 
@@ -18,7 +18,7 @@ CLEANUP_BATCH_SIZE = 100
 
 async def cleanup_expired_chats(
     sessions: async_sessionmaker[AsyncSession],
-    checkpointer: AsyncSqliteSaver,
+    checkpointer: ChatCheckpointer,
     *,
     now: datetime | None = None,
     batch_size: int = CLEANUP_BATCH_SIZE,
@@ -92,7 +92,7 @@ async def cleanup_expired_chats(
 
 
 async def run_chat_retention_loop(
-    sessions: async_sessionmaker[AsyncSession], checkpointer: AsyncSqliteSaver,
+    sessions: async_sessionmaker[AsyncSession], checkpointer: ChatCheckpointer,
 ) -> None:
     """Run on startup and hourly while this application process is alive."""
     while True:

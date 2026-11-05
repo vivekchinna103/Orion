@@ -86,7 +86,9 @@ class ChatConversation(DatabaseBase):
         Uuid, ForeignKey("github_repositories.id", ondelete="RESTRICT"), nullable=False
     )
     title: Mapped[str | None] = mapped_column(String(160))
-    is_pinned: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=text("0"))
+    is_pinned: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=func.false()
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
@@ -188,6 +190,7 @@ class AgentRun(DatabaseBase):
         Index(
             "uq_agent_runs_one_running_per_chat", "conversation_id", unique=True,
             sqlite_where=text("status = 'running'"),
+            postgresql_where=text("status = 'running'"),
         ),
     )
 

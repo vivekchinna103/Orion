@@ -1,5 +1,10 @@
 {
+  "scripts": {
+    "build": "npm --prefix frontend run build"
+  },
   "dependencies": {
+    "@neon/config": "^1.11.3",
+    "@neon/env": "^1.6.15",
     "lint": "^1.2.2"
   }
 }

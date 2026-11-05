@@ -23,7 +23,7 @@ from backend.agents.context_resolver import ContextResolution
 class _FakeWorkflow:
     seen_questions = []
 
-    def __init__(self, repository):
+    def __init__(self, repository, **_options):
         pass
 
     async def answer(self, question):
@@ -49,7 +49,7 @@ class SQLiteMigrationTests(unittest.TestCase):
             database_path = Path(temporary.name)
         checkpoint_path = database_path.with_name(f"{database_path.stem}-checkpoints.sqlite3")
         try:
-            project_root = Path(__file__).resolve().parents[1]
+            project_root = Path(__file__).resolve().parents[2]
             config = Config(str(project_root / "alembic.ini"))
             config.set_main_option("script_location", str(project_root / "backend/db/migrations"))
             url = f"sqlite+aiosqlite:///{database_path.as_posix()}"
@@ -125,7 +125,7 @@ class SQLiteMigrationTests(unittest.TestCase):
             self.assertIn("chat_memory_summaries", tables)
             self.assertIn("agent_runs", tables)
             self.assertIn("WHERE status = 'running'", index_sql)
-            self.assertEqual(version, "20261027_01")
+            self.assertEqual(version, "20261101_01")
         finally:
             checkpoint_path.unlink(missing_ok=True)
             database_path.unlink(missing_ok=True)

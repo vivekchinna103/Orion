@@ -9,8 +9,9 @@ import asyncio
 from typing import TypedDict
 from uuid import UUID
 
-from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.graph import START, StateGraph
+
+from .chat_checkpoints import ChatCheckpointer
 
 
 MAX_RECENT_TURNS = 6
@@ -28,7 +29,7 @@ class ChatMemoryState(TypedDict):
 class ChatThreadMemory:
     """One graph shared by all chats; each chat ID selects an isolated thread."""
 
-    def __init__(self, checkpointer: AsyncSqliteSaver) -> None:
+    def __init__(self, checkpointer: ChatCheckpointer) -> None:
         self._checkpointer = checkpointer
         builder = StateGraph(ChatMemoryState)
         builder.add_node("retain_recent_turns", self._retain_recent_turns)

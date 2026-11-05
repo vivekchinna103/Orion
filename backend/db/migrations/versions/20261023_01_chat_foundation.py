@@ -92,6 +92,7 @@ def upgrade() -> None:
     op.create_index(
         "uq_agent_runs_one_running_per_chat", "agent_runs", ["conversation_id"],
         unique=True, sqlite_where=sa.text("status = 'running'"),
+        postgresql_where=sa.text("status = 'running'"),
     )
     op.create_table(
         "agent_run_steps",
