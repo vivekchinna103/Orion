@@ -1,0 +1,153 @@
+{
+  "prompt_version": "planning-v1",
+  "prompt_sha256": "f864e4bd11bad7e0ac6252da92bcde0ecd473ab34cb362451d706229e4ad9344",
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "low",
+  "max_output_tokens": 2048,
+  "requested": 3,
+  "completed": 3,
+  "automatic_passes": 3,
+  "note": "Automatic checks are regression signals, not proof of semantic accuracy or security. Review every decision.",
+  "results": [
+    {
+      "case_id": "source_keyword",
+      "repeat": 1,
+      "question": "Explain the commit() method in db.py.",
+      "expected": {
+        "outcome": "plan",
+        "agents": [
+          "repository_analyst"
+        ],
+        "shape": "single"
+      },
+      "decision": {
+        "outcome": "plan",
+        "tasks": [
+          {
+            "id": "t1",
+            "agent": "repository_analyst",
+            "objective": "Explain the implementation and usage of the commit() method in db.py.",
+            "reasoning_tier": "easy",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "checks": {
+        "outcome": true,
+        "agents": true,
+        "dependencies": true
+      },
+      "automatic_pass": true,
+      "latency_ms": 1513,
+      "usage": {
+        "input_tokens": 704,
+        "output_tokens": 92,
+        "total_tokens": 796
+      },
+      "manual_review": "pending"
+    },
+    {
+      "case_id": "independent",
+      "repeat": 1,
+      "question": "Summarize PR #212 and explain the repository's testing setup as separate investigations.",
+      "expected": {
+        "outcome": "plan",
+        "agents": [
+          "code_changes_analyst",
+          "repository_analyst"
+        ],
+        "shape": "parallel"
+      },
+      "decision": {
+        "outcome": "plan",
+        "tasks": [
+          {
+            "id": "t1",
+            "agent": "code_changes_analyst",
+            "objective": "Summarize the changes, reviews, and impact of PR #212.",
+            "reasoning_tier": "medium",
+            "depends_on": []
+          },
+          {
+            "id": "t2",
+            "agent": "repository_analyst",
+            "objective": "Explain the repository's current testing setup, configuration, and test suites.",
+            "reasoning_tier": "easy",
+            "depends_on": []
+          }
+        ],
+        "message": null
+      },
+      "checks": {
+        "outcome": true,
+        "agents": true,
+        "dependencies": true
+      },
+      "automatic_pass": true,
+      "latency_ms": 1994,
+      "usage": {
+        "input_tokens": 713,
+        "output_tokens": 161,
+        "total_tokens": 874
+      },
+      "manual_review": "pending"
+    },
+    {
+      "case_id": "dependent",
+      "repeat": 1,
+      "question": "First investigate PR #212's changes and independently investigate the current test setup. Then use BOTH findings to assess which tests the PR is missing.",
+      "expected": {
+        "outcome": "plan",
+        "agents": [
+          "code_changes_analyst",
+          "repository_analyst"
+        ],
+        "shape": "join"
+      },
+      "decision": {
+        "outcome": "plan",
+        "tasks": [
+          {
+            "id": "t1",
+            "agent": "code_changes_analyst",
+            "objective": "Investigate the changes introduced in PR #212.",
+            "reasoning_tier": "medium",
+            "depends_on": []
+          },
+          {
+            "id": "t2",
+            "agent": "repository_analyst",
+            "objective": "Investigate the current test setup in the repository.",
+            "reasoning_tier": "easy",
+            "depends_on": []
+          },
+          {
+            "id": "t3",
+            "agent": "code_changes_analyst",
+            "objective": "Assess which tests are missing for PR #212 using its changes and the current test setup.",
+            "reasoning_tier": "hard",
+            "depends_on": [
+              "t1",
+              "t2"
+            ]
+          }
+        ],
+        "message": null
+      },
+      "checks": {
+        "outcome": true,
+        "agents": true,
+        "dependencies": true
+      },
+      "automatic_pass": true,
+      "latency_ms": 1909,
+      "usage": {
+        "input_tokens": 725,
+        "output_tokens": 232,
+        "total_tokens": 957
+      },
+      "manual_review": "pending"
+    }
+  ]
+}

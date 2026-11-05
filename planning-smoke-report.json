@@ -1,0 +1,30 @@
+{
+  "prompt_version": "planning-v1",
+  "prompt_sha256": "f864e4bd11bad7e0ac6252da92bcde0ecd473ab34cb362451d706229e4ad9344",
+  "model": "gemini-3.5-flash-lite",
+  "thinking_level": "low",
+  "max_output_tokens": 2048,
+  "requested": 3,
+  "completed": 1,
+  "automatic_passes": 0,
+  "note": "Automatic checks are regression signals, not proof of semantic accuracy or security. Review every decision.",
+  "results": [
+    {
+      "case_id": "source_keyword",
+      "repeat": 1,
+      "question": "Explain the commit() method in db.py.",
+      "expected": {
+        "outcome": "plan",
+        "agents": [
+          "repository_analyst"
+        ],
+        "shape": "single"
+      },
+      "automatic_pass": false,
+      "error_type": "AppError",
+      "latency_ms": 2237,
+      "usage": {},
+      "manual_review": "pending"
+    }
+  ]
+}

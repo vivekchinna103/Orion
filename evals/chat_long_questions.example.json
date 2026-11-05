@@ -1,0 +1,14 @@
+[
+  "Summarize PR #16418.",
+  "Which files did it change?",
+  "Who opened this PR, and who authored its commits?",
+  "What tests did it add or update?",
+  "What is this repository's default branch?",
+  "Where are this repository's Python dependencies declared?",
+  "How are FastAPI's repository tests configured?",
+  "Which directory contains FastAPI's test suite?",
+  "Return to the PR we discussed first. Did it add a regression test?",
+  "What is that PR's current title?",
+  "Suggest one better title for it.",
+  "Which specific change in that PR addresses the reported problem?"
+]
