@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "functions": {
+    "api/backend.js": { "maxDuration": 300 }
+  },
+  "rewrites": [
+    { "source": "/api/v1/chats", "destination": "/api/backend?route=/api/v1/chats" },
+    { "source": "/api/v1/chats/:path*", "destination": "/api/backend?route=/api/v1/chats/:path*" }
+  ]
+}

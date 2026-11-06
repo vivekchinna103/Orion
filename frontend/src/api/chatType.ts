@@ -119,7 +119,7 @@ function errorDetail(payload: unknown, status: number): string {
     }
   }
   if (status === 502 || status === 503) {
-    return 'The backend is unavailable. Start FastAPI and try again.'
+    return 'The backend is unavailable or waking up. Please try again shortly.'
   }
   return `Request failed (HTTP ${status}). Please try again.`
 }
