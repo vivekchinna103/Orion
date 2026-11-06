@@ -482,6 +482,7 @@
 }
 
 .chat-workspace {
+  --chat-content-width: 1120px;
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -517,7 +518,7 @@
   justify-content: center;
   min-height: 0;
   overflow-y: auto;
-  padding: 24px clamp(20px, 4vw, 52px);
+  padding: 24px clamp(20px, 2vw, 32px);
 }
 
 .welcome-panel {
@@ -654,7 +655,7 @@
 }
 
 .conversation-thread {
-  width: min(100%, 800px);
+  width: min(100%, var(--chat-content-width));
   margin: 0 auto;
   padding: 8px 0 28px;
 }
@@ -728,7 +729,7 @@
 
 .assistant-bubble {
   min-width: 0;
-  max-width: min(90%, 700px);
+  max-width: min(90%, 850px);
   padding: 14px 17px;
   border: 1px solid var(--line);
   border-radius: 4px 18px 18px 18px;
@@ -746,7 +747,7 @@
 
 .assistant-response {
   min-width: 0;
-  max-width: min(90%, 700px);
+  max-width: min(90%, 850px);
 }
 
 .assistant-response .assistant-bubble { max-width: 100%; }
@@ -877,7 +878,7 @@
 .composer-dock {
   flex: 0 0 auto;
   width: 100%;
-  padding: 0 clamp(20px, 4vw, 52px) 15px;
+  padding: 0 clamp(20px, 2vw, 32px) 15px;
 }
 
 .repository-selector {
@@ -1005,7 +1006,7 @@
 }
 
 .chat-composer {
-  width: min(100%, 850px);
+  width: min(100%, var(--chat-content-width));
   margin: 0 auto;
 }
 
