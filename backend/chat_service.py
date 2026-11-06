@@ -127,7 +127,8 @@ def _decode_cursor(cursor: str) -> tuple[bool, datetime, UUID]:
 async def _lock_sqlite_writer(session: AsyncSession) -> None:
     # SQLite has no SELECT FOR UPDATE. Acquire its write lock before reading
     # message positions or checking the one-active-run invariant.
-    await session.execute(text("BEGIN IMMEDIATE"))
+    if session.get_bind().dialect.name == "sqlite":
+        await session.execute(text("BEGIN IMMEDIATE"))
 
 
 async def _owned_chat(
